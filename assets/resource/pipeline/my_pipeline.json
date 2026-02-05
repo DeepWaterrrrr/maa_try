@@ -1,0 +1,35 @@
+{
+    "TryFindLike": {
+        "next": [
+            "FindLike"
+        ],
+        "timeout": 500,
+        "on_error": [
+            "SlideDown"
+        ],
+        "rate_limit": 100
+    },
+    "FindLike": {
+        "recognition": "TemplateMatch",
+        "template": "like_icon.png",
+        "action": "Click",
+        "next": [
+            "TryFindLike"
+        ]
+    },
+    "SlideDown": {
+        "recognition": "DirectHit",
+        "action": "Swipe",
+        "begin": [
+            360,
+            640
+        ],
+        "end": [
+            360,
+            320
+        ],
+        "next": [
+            "TryFindLike"
+        ]
+    }
+}
